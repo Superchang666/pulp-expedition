@@ -41,7 +41,7 @@ public class CombatScreen extends ScreenAdapter {
 
   public CombatScreen(PulpExpeditionGame game) {
     this.game = game;
-    this.combat = new CombatController(CombatBoard.demoSkirmish());
+    this.combat = new CombatController(CombatBoard.demoSkirmish(), game.text);
   }
 
   @Override
@@ -123,7 +123,6 @@ public class CombatScreen extends ScreenAdapter {
     drawMap();
     drawHighlights();
     drawUnits();
-    // End turn button
     game.shapes.setColor(0.79f, 0.58f, 0.29f, 1f);
     game.shapes.rect(endTurnX, endTurnY, endTurnW, endTurnH);
     game.shapes.end();
@@ -131,9 +130,9 @@ public class CombatScreen extends ScreenAdapter {
     game.batch.setProjectionMatrix(camera.combined);
     game.batch.begin();
     game.font.setColor(Color.WHITE);
-    game.font.draw(game.batch, "P0 Combat — " + combat.status, 40, 690);
-    game.font.draw(game.batch, "Click unit → click tile to move / enemy to shoot. E=end unit, Space=end turn, Esc=menu", 40, 660);
-    game.font.draw(game.batch, "END TURN", endTurnX + 60, endTurnY + 30);
+    game.font.draw(game.batch, game.text.get("combat.title") + " — " + combat.status, 40, 690);
+    game.font.draw(game.batch, game.text.get("combat.hint"), 40, 660);
+    game.font.draw(game.batch, game.text.get("combat.end_turn"), endTurnX + 40, endTurnY + 30);
 
     float logY = 620;
     for (String line : combat.recentLog(8)) {
@@ -152,9 +151,15 @@ public class CombatScreen extends ScreenAdapter {
 
     if (combat.phase == CombatController.Phase.VICTORY
         || combat.phase == CombatController.Phase.DEFEAT) {
-      game.font.getData().setScale(2f);
-      game.font.draw(game.batch, combat.status + "  (click / Space)", 360, 380);
-      game.font.getData().setScale(1.15f);
+      float oldScaleX = game.font.getData().scaleX;
+      float oldScaleY = game.font.getData().scaleY;
+      game.font.getData().setScale(1.8f);
+      game.font.draw(
+          game.batch,
+          combat.status + "  " + game.text.get("combat.click_continue"),
+          320,
+          380);
+      game.font.getData().setScale(oldScaleX, oldScaleY);
     }
     game.batch.end();
   }
@@ -218,7 +223,6 @@ public class CombatScreen extends ScreenAdapter {
       float cx = ORIGIN_X + u.x * TILE + TILE * 0.5f - 1;
       float cy = ORIGIN_Y + u.y * TILE + TILE * 0.5f - 1;
       game.shapes.circle(cx, cy, 16f);
-      // AP pips
       game.shapes.setColor(0.95f, 0.9f, 0.4f, 1f);
       for (int i = 0; i < u.actionPoints; i++) {
         game.shapes.circle(cx - 10 + i * 10, cy - 22, 3.5f);
