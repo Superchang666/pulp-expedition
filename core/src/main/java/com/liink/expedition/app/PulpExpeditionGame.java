@@ -17,6 +17,7 @@ public class PulpExpeditionGame extends Game {
   public ShapeRenderer shapes;
   public BitmapFont font;
   public Text text;
+  public final GameSession session = new GameSession();
 
   private FreeTypeFontGenerator fontGenerator;
 
@@ -32,7 +33,8 @@ public class PulpExpeditionGame extends Game {
         || "true".equalsIgnoreCase(System.getProperty("pulp.screenshot", ""))) {
       menu.armDocScreenshot(1.0f);
     }
-    Gdx.app.log("PulpExpedition", "UI language=" + text.language() + " title=" + text.get("menu.title"));
+    Gdx.app.log(
+        "PulpExpedition", "UI language=" + text.language() + " title=" + text.get("menu.title"));
   }
 
   private void createUiFont() {
@@ -47,7 +49,6 @@ public class PulpExpeditionGame extends Game {
     parameter.color = Color.WHITE;
     parameter.minFilter = TextureFilter.Linear;
     parameter.magFilter = TextureFilter.Linear;
-    // Generate glyphs when first drawn — supports full CJK without huge startup packs.
     parameter.incremental = true;
     font = fontGenerator.generateFont(parameter);
     font.setUseIntegerPositions(true);

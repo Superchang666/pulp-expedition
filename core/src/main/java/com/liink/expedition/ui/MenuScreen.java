@@ -52,7 +52,8 @@ public class MenuScreen extends ScreenAdapter {
       public boolean touchDown(int screenX, int screenY, int pointer, int button) {
         viewport.unproject(touch.set(screenX, screenY, 0));
         if (hit(touch.x, touch.y, buttonX, buttonY, buttonW, buttonH)) {
-          game.setScreen(new CombatScreen(game));
+          game.session.beginNewRun();
+          game.setScreen(new ExpeditionScreen(game));
           return true;
         }
         if (hit(touch.x, touch.y, langEnX, langY, langW, langH)) {
@@ -133,6 +134,14 @@ public class MenuScreen extends ScreenAdapter {
     PixmapIO.writePNG(Gdx.files.local("../docs/screenshots/" + name), pixmap);
     pixmap.dispose();
     Gdx.app.log("MenuScreen", "Wrote screenshot " + name + " title=" + game.text.get("menu.title"));
+    // Continue doc capture into the expedition map.
+    if ("1".equals(System.getenv("PULP_SCREENSHOT"))
+        || "true".equalsIgnoreCase(System.getProperty("pulp.screenshot", ""))) {
+      game.session.beginNewRun();
+      ExpeditionScreen expedition = new ExpeditionScreen(game);
+      game.setScreen(expedition);
+      expedition.armDocScreenshot(0.8f);
+    }
   }
 
   private void drawLangButton(GameLanguages language, float x) {
