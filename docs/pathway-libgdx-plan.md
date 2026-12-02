@@ -240,8 +240,10 @@ com.example.game
 **已完成：**
 
 1. libGDX 多模块工程：`core` + `lwjgl3` + `android`（Java 17，gdx 1.13.1）
-2. P0 战斗切片可玩：菜单 → 12×8 网格、掩体、2v2、移动/射击、简易敌方 AI、胜负
-3. 桌面编译通过；战斗规则冒烟测试通过；无 Android SDK 的环境会自动跳过 android 模块配置
+2. P0 战斗切片可玩：12×8 网格、掩体、2v2、移动/射击、简易敌方 AI、胜负
+3. **P1 远征骨架**：菜单 → 7 节点沙漠图 + 燃油 → 事件/战斗 → 撤离；3 个手写事件
+4. 游戏内 English / 简体中文；桌面编译与截图冒烟通过
+5. 诚实对照表：`docs/vs-pathway.md`（明确不是完整 Pathway 复刻）
 
 **本地运行：**
 
@@ -254,10 +256,11 @@ cd /agent/repos/pulp-expedition
 
 **下一步：**
 
-1. 补屏幕「结束回合」触控友好 + 简单 Scene2D HUD
-2. Tiled 地图替换手写 `demoArena`
-3. 起草 `characters.json` / `weapons.json`，接 P1 远征节点图
-4. （可选）将仓库加入 Cursor GitHub App，便于后续 Cloud Agent 直接挂仓开发
+1. 事件 JSON 化 + 更多事件 / 简易检定
+2. 营地编队与简单装备
+3. 程序化远征图生成
+4. Tiled 战斗图 + 基础像素美术；Scene2D HUD
+5. Steam AppID / Android 本机 SDK
 
 ---
 
@@ -265,9 +268,10 @@ cd /agent/repos/pulp-expedition
 
 1. ~~用 libGDX 建 `core` + `desktop`~~（已完成，模块名 `lwjgl3`）
 2. ~~做 P0 战斗切片~~（已完成可玩版；美术/Tiled 仍可迭代）
-3. 并行起草三份数据 schema：`characters.json`、`weapons.json`、`events.json`
-4. 原作级动态光影列为「明确非目标」，写进团队共识，防止偷范围
-5. Steam：注册 AppID、准备商店页；Android：本机装 SDK 后 `assembleDebug`
+3. ~~接 P1 远征节点图 + 燃油 + 事件~~（手写 demo 图已可玩）
+4. 并行起草三份数据 schema：`characters.json`、`weapons.json`、`events.json`
+5. 原作级动态光影列为「明确非目标」，写进团队共识，防止偷范围
+6. Steam：注册 AppID、准备商店页；Android：本机装 SDK 后 `assembleDebug`
 
 ---
 

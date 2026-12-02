@@ -25,6 +25,9 @@ cd pulp-expedition
 
 主菜单可点 **中文 / English** 切换界面语言；选择会记住。
 
+**当前循环：** 开始远征 → 点击相连节点（耗燃油）→ 事件 / 战斗 → 抵达撤离点。  
+和 Pathway 的差距见 [`docs/vs-pathway.md`](docs/vs-pathway.md)（诚实对照表）。
+
 ## 多语言说明
 
 - 文案：`assets/i18n/messages.properties`（英文）、`messages_zh_CN.properties`（简体中文）

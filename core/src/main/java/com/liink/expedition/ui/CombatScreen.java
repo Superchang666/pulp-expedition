@@ -29,6 +29,7 @@ public class CombatScreen extends ScreenAdapter {
   private static final float WORLD_H = 720f;
 
   private final PulpExpeditionGame game;
+  private final boolean partOfExpedition;
   private final OrthographicCamera camera = new OrthographicCamera();
   private final Viewport viewport = new FitViewport(WORLD_W, WORLD_H, camera);
   private final Vector3 touch = new Vector3();
@@ -40,8 +41,34 @@ public class CombatScreen extends ScreenAdapter {
   private final float endTurnH = 48f;
 
   public CombatScreen(PulpExpeditionGame game) {
+    this(game, false);
+  }
+
+  public CombatScreen(PulpExpeditionGame game, boolean partOfExpedition) {
     this.game = game;
+    this.partOfExpedition = partOfExpedition;
     this.combat = new CombatController(CombatBoard.demoSkirmish(), game.text);
+  }
+
+  private void leaveCombat() {
+    if (partOfExpedition && game.session.run != null) {
+      if (combat.phase == CombatController.Phase.VICTORY) {
+        game.session.run.state.addLoot(20);
+        game.session.run.state.lastResult = "combat_win";
+        game.setScreen(new ExpeditionScreen(game));
+        return;
+      }
+      if (combat.phase == CombatController.Phase.DEFEAT) {
+        game.session.run.state.runLost = true;
+        game.session.run.state.runActive = false;
+        game.session.run.state.lastResult = "combat_lose";
+        game.setScreen(new ExpeditionScreen(game));
+        return;
+      }
+      // Esc mid-fight: abort run back to menu
+      game.session.clear();
+    }
+    game.setScreen(new MenuScreen(game));
   }
 
   @Override
@@ -57,13 +84,13 @@ public class CombatScreen extends ScreenAdapter {
       @Override
       public boolean keyDown(int keycode) {
         if (keycode == Input.Keys.ESCAPE || keycode == Input.Keys.BACK) {
-          game.setScreen(new MenuScreen(game));
+          leaveCombat();
           return true;
         }
         if (keycode == Input.Keys.SPACE || keycode == Input.Keys.ENTER) {
           if (combat.phase == CombatController.Phase.VICTORY
               || combat.phase == CombatController.Phase.DEFEAT) {
-            game.setScreen(new MenuScreen(game));
+            leaveCombat();
           } else {
             combat.endPlayerTurn();
           }
@@ -81,7 +108,7 @@ public class CombatScreen extends ScreenAdapter {
   private void handleClick(float worldX, float worldY) {
     if (combat.phase == CombatController.Phase.VICTORY
         || combat.phase == CombatController.Phase.DEFEAT) {
-      game.setScreen(new MenuScreen(game));
+      leaveCombat();
       return;
     }
     if (worldX >= endTurnX && worldX <= endTurnX + endTurnW
