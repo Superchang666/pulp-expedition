@@ -1,6 +1,7 @@
 package com.liink.expedition.combat;
 
 public class Unit {
+  public final String id;
   public final String name;
   public final Team team;
   public int x;
@@ -16,6 +17,7 @@ public class Unit {
   public boolean alive = true;
 
   public Unit(
+      String id,
       String name,
       Team team,
       int x,
@@ -26,6 +28,7 @@ public class Unit {
       int attackCost,
       int attackRange,
       int attackDamage) {
+    this.id = id;
     this.name = name;
     this.team = team;
     this.x = x;

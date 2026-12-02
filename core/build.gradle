@@ -5,3 +5,11 @@ dependencies {
   api "com.badlogicgames.gdx:gdx:$gdxVersion"
   api "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
 }
+
+tasks.register("playableLoopTest", JavaExec) {
+  group = "verification"
+  description = "Headless checks for expedition generation, fuel, medkits, and combat gates"
+  classpath = sourceSets.test.runtimeClasspath
+  mainClass = "com.liink.expedition.sim.PlayableLoopTest"
+  dependsOn compileTestJava
+}

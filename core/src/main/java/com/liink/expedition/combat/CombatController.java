@@ -34,6 +34,10 @@ public class CombatController {
     this.status = text.get("status.select_unit");
     refreshPlayerAp();
     append(text.format("log.round_player", 1));
+    if (board.teamWiped(Team.PLAYER)) {
+      phase = Phase.DEFEAT;
+      status = text.get("status.defeat");
+    }
   }
 
   /** Refresh status/log strings after a language change mid-combat. */

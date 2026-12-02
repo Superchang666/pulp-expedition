@@ -47,26 +47,50 @@ public class CombatScreen extends ScreenAdapter {
   public CombatScreen(PulpExpeditionGame game, boolean partOfExpedition) {
     this.game = game;
     this.partOfExpedition = partOfExpedition;
-    this.combat = new CombatController(CombatBoard.demoSkirmish(), game.text);
+    if (partOfExpedition && game.session.run != null) {
+      this.combat = new CombatController(CombatBoard.encounter(game.session.run, game.text), game.text);
+    } else {
+      this.combat = new CombatController(CombatBoard.demoSkirmish(), game.text);
+    }
+  }
+
+  private void syncParty() {
+    if (game.session.run == null) {
+      return;
+    }
+    for (Unit unit : combat.board.units) {
+      if (unit.team == Team.PLAYER) {
+        game.session.run.applyCombatant(unit.id, unit.hp, unit.alive);
+      }
+    }
   }
 
   private void leaveCombat() {
     if (partOfExpedition && game.session.run != null) {
+      syncParty();
       if (combat.phase == CombatController.Phase.VICTORY) {
-        game.session.run.state.addLoot(20);
+        int tier = Math.max(0, game.session.run.nextCombatTier);
+        game.session.run.state.addLoot(12 + tier * 8);
+        if (tier >= 2) {
+          game.session.run.state.medkits++;
+        }
+        if (game.session.run.current() != null) {
+          game.session.run.current().resolved = true;
+        }
         game.session.run.state.lastResult = "combat_win";
         game.setScreen(new ExpeditionScreen(game));
         return;
       }
-      if (combat.phase == CombatController.Phase.DEFEAT) {
+      if (combat.phase == CombatController.Phase.DEFEAT || game.session.run.livingCount() <= 0) {
         game.session.run.state.runLost = true;
         game.session.run.state.runActive = false;
         game.session.run.state.lastResult = "combat_lose";
         game.setScreen(new ExpeditionScreen(game));
         return;
       }
-      // Esc mid-fight: abort run back to menu
-      game.session.clear();
+      // Esc mid-fight: retreat to the same node and retry after healing.
+      game.setScreen(new ExpeditionScreen(game));
+      return;
     }
     game.setScreen(new MenuScreen(game));
   }
