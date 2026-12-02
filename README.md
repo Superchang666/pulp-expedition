@@ -1,59 +1,68 @@
 # Pulp Expedition
 
-Pathway-inspired 2D tactics / expedition game built with **libGDX**.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![libGDX](https://img.shields.io/badge/engine-libGDX-red.svg)](https://libgdx.com/)
+
+**Open-source** Pathway-inspired 2D tactics / expedition game.  
+开源的 Pathway 风格 2D 小队战术 / 远征游戏，欢迎一起完善。
+
+| | |
+|--|--|
+| Engine | [libGDX](https://libgdx.com/) (Java 17) |
+| Targets | Steam / Desktop first, Android next, iOS later |
+| License | [MIT](LICENSE) |
+| Status | Early P0 — playable combat skirmish |
+
+Inspired by [Pathway](https://store.steampowered.com/app/546430/Pathway/) (Robotality). This is an independent fan-inspired project, not affiliated with Robotality or Chucklefish.
+
+## Play (desktop)
+
+```bash
+git clone https://github.com/Superchang666/pulp-expedition.git
+cd pulp-expedition
+./gradlew :lwjgl3:run
+```
+
+**Controls:** select blue unit → click tile to move / red enemy to shoot → `Space` end turn · `E` end unit · `Esc` menu
+
+## Contributing / 参与贡献
+
+We want this to be a community project. Help with code, design, art, balance, docs, or translations.
+
+社区协作欢迎：代码、玩法、美术、数值、文档、翻译都可以。
+
+1. Read **[CONTRIBUTING.md](CONTRIBUTING.md)**
+2. Check the roadmap: **[docs/pathway-libgdx-plan.md](docs/pathway-libgdx-plan.md)**
+3. Open an [Issue](https://github.com/Superchang666/pulp-expedition/issues) or PR
+
+Good first areas: combat HUD, Tiled maps, expedition node graph, event JSON, Android polish.
 
 ## Platforms
 
 | Target | Module | Status |
 |--------|--------|--------|
-| Steam / Desktop (Win/Linux/macOS) | `lwjgl3` | Active — primary development target |
-| Android phones | `android` | Scaffolded — enable with Android SDK |
-| iOS | — | Later (add RoboVM / moe module when ready) |
-
-## Requirements
-
-- JDK **17+** (21 recommended)
-- For Android builds: Android SDK 34 + `local.properties` with `sdk.dir=...`
-
-## Run (desktop)
-
-```bash
-./gradlew :lwjgl3:run
-```
-
-Pack a fat JAR (Steam upload starting point):
-
-```bash
-./gradlew :lwjgl3:jar
-# -> lwjgl3/build/libs/PulpExpedition-0.1.0-SNAPSHOT.jar
-```
-
-## Android
-
-1. Install Android SDK and create `local.properties`:
-   ```
-   sdk.dir=/path/to/Android/Sdk
-   ```
-2. Re-open / sync Gradle (the `android` module is included only when SDK is detected).
-3. `./gradlew :android:assembleDebug`
-
-## P0 controls
-
-- Click / tap a **blue** unit to select
-- Click a highlighted tile to **move**
-- Click a red-highlighted enemy to **shoot** (cover reduces damage)
-- **E** — end actions for current unit
-- **Space** — end player turn (enemies act)
-- **Esc** — back to menu
+| Steam / Desktop | `lwjgl3` | Active |
+| Android | `android` | Scaffolded (needs Android SDK) |
+| iOS | — | Later |
 
 ## Project layout
 
 ```
-core/      shared game logic (Steam + Android)
-lwjgl3/   desktop launcher
-android/  Android launcher + manifest
-assets/   shared assets root
+core/      shared game logic
+lwjgl3/   desktop / Steam launcher
+android/  Android launcher
+assets/   shared assets
+docs/     design notes & roadmap
 ```
 
-See also the design plan in the Cursor project store:
-`docs/pathway-libgdx-plan.md`
+## License
+
+- Game code & original assets in this repo: **MIT** (`LICENSE`)
+- libGDX and other dependencies keep their own licenses (Apache 2.0 for libGDX)
+- Pathway is a trademark of its respective owners; we do not claim ownership of their IP
+
+## Community
+
+- Issues: bugs & ideas
+- PRs: focused changes against `main`
+- Be kind — see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
