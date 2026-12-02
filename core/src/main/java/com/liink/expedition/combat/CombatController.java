@@ -1,6 +1,7 @@
 package com.liink.expedition.combat;
 
 import com.liink.expedition.combat.GridPathfinder.Point;
+import com.liink.expedition.i18n.Text;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -21,15 +22,33 @@ public class CombatController {
   public final CombatBoard board;
   public Phase phase = Phase.PLAYER_SELECT;
   public Unit selected;
-  public String status = "Select a unit.";
+  public String status;
   public int round = 1;
 
+  private final Text text;
   private final List<String> log = new ArrayList<>();
 
-  public CombatController(CombatBoard board) {
+  public CombatController(CombatBoard board, Text text) {
     this.board = board;
+    this.text = text;
+    this.status = text.get("status.select_unit");
     refreshPlayerAp();
-    append("Round 1 — player turn.");
+    append(text.format("log.round_player", 1));
+  }
+
+  /** Refresh status/log strings after a language change mid-combat. */
+  public void refreshLocale() {
+    if (phase == Phase.VICTORY) {
+      status = text.get("status.victory");
+    } else if (phase == Phase.DEFEAT) {
+      status = text.get("status.defeat");
+    } else if (phase == Phase.ENEMY_TURN) {
+      status = text.get("status.enemy_turn");
+    } else if (selected != null) {
+      status = text.format("status.selected", selected.name);
+    } else {
+      status = text.format("status.round_select", round);
+    }
   }
 
   public List<String> recentLog(int max) {
@@ -67,7 +86,7 @@ public class CombatController {
     }
     selected = unit;
     phase = Phase.PLAYER_COMMAND;
-    status = unit.name + " selected — move or shoot.";
+    status = text.format("status.selected", unit.name);
   }
 
   public boolean tryMove(int x, int y) {
@@ -77,14 +96,14 @@ public class CombatController {
     int steps = selected.actionPoints / selected.moveCost;
     List<Point> path = GridPathfinder.findPath(board.map, board, selected, x, y, steps);
     if (path.isEmpty()) {
-      status = "Cannot move there.";
+      status = text.get("status.cannot_move");
       return false;
     }
     selected.x = x;
     selected.y = y;
     selected.actionPoints -= path.size() * selected.moveCost;
-    append(selected.name + " moved to (" + x + "," + y + "). AP=" + selected.actionPoints);
-    status = selected.name + " AP " + selected.actionPoints;
+    append(text.format("log.moved", selected.name, x, y, selected.actionPoints));
+    status = text.format("status.unit_ap", selected.name, selected.actionPoints);
     afterPlayerAction();
     return true;
   }
@@ -97,18 +116,18 @@ public class CombatController {
       return false;
     }
     if (selected.actionPoints < selected.attackCost) {
-      status = "Not enough AP to shoot.";
+      status = text.get("status.not_enough_ap");
       return false;
     }
     if (GridPathfinder.manhattan(selected.x, selected.y, target.x, target.y) > selected.attackRange) {
-      status = "Out of range.";
+      status = text.get("status.out_of_range");
       return false;
     }
     int damage = resolveDamage(selected, target);
     selected.actionPoints -= selected.attackCost;
     target.takeDamage(damage);
-    append(selected.name + " shoots " + target.name + " for " + damage + " (" + target.hp + " HP left).");
-    status = target.name + " took " + damage + " damage.";
+    append(text.format("log.shoots", selected.name, target.name, damage, target.hp));
+    status = text.format("status.took_damage", target.name, damage);
     afterPlayerAction();
     return true;
   }
@@ -116,11 +135,11 @@ public class CombatController {
   public void endSelectedTurn() {
     if (selected != null) {
       selected.actionPoints = 0;
-      append(selected.name + " ends actions.");
+      append(text.format("log.ends_actions", selected.name));
     }
     selected = null;
     phase = Phase.PLAYER_SELECT;
-    status = "Select another unit, or End Turn.";
+    status = text.get("status.select_or_end");
     if (!anyPlayerCanAct()) {
       startEnemyTurn();
     }
@@ -137,14 +156,14 @@ public class CombatController {
   private void afterPlayerAction() {
     if (board.teamWiped(Team.ENEMY)) {
       phase = Phase.VICTORY;
-      status = "Victory!";
-      append("All enemies defeated.");
+      status = text.get("status.victory");
+      append(text.get("log.all_enemies_defeated"));
       return;
     }
     if (selected != null && !selected.canAct()) {
       selected = null;
       phase = Phase.PLAYER_SELECT;
-      status = "Select another unit, or End Turn.";
+      status = text.get("status.select_or_end");
     }
     if (!anyPlayerCanAct()) {
       startEnemyTurn();
@@ -162,28 +181,28 @@ public class CombatController {
 
   private void startEnemyTurn() {
     phase = Phase.ENEMY_TURN;
-    status = "Enemy turn...";
-    append("Enemy turn.");
+    status = text.get("status.enemy_turn");
+    append(text.get("log.enemy_turn"));
     for (Unit enemy : board.living(Team.ENEMY)) {
       enemy.refreshTurn();
       runEnemyAi(enemy);
       if (board.teamWiped(Team.PLAYER)) {
         phase = Phase.DEFEAT;
-        status = "Defeat.";
-        append("Party wiped.");
+        status = text.get("status.defeat");
+        append(text.get("log.party_wiped"));
         return;
       }
     }
     if (board.teamWiped(Team.ENEMY)) {
       phase = Phase.VICTORY;
-      status = "Victory!";
+      status = text.get("status.victory");
       return;
     }
     round++;
     refreshPlayerAp();
     phase = Phase.PLAYER_SELECT;
-    status = "Round " + round + " — select a unit.";
-    append("Round " + round + " — player turn.");
+    status = text.format("status.round_select", round);
+    append(text.format("log.round_player", round));
   }
 
   private void refreshPlayerAp() {
@@ -197,7 +216,6 @@ public class CombatController {
     if (target == null) {
       return;
     }
-    // Move closer if needed.
     if (GridPathfinder.manhattan(enemy.x, enemy.y, target.x, target.y) > enemy.attackRange) {
       int steps = enemy.actionPoints / enemy.moveCost;
       Set<Point> reach = GridPathfinder.reachable(board.map, board, enemy, steps);
@@ -216,7 +234,7 @@ public class CombatController {
           enemy.x = best.x;
           enemy.y = best.y;
           enemy.actionPoints -= path.size() * enemy.moveCost;
-          append(enemy.name + " advances to (" + best.x + "," + best.y + ").");
+          append(text.format("log.advances", enemy.name, best.x, best.y));
         }
       }
     }
@@ -225,7 +243,7 @@ public class CombatController {
       int damage = resolveDamage(enemy, target);
       enemy.actionPoints -= enemy.attackCost;
       target.takeDamage(damage);
-      append(enemy.name + " shoots " + target.name + " for " + damage + ".");
+      append(text.format("log.enemy_shoots", enemy.name, target.name, damage));
     }
   }
 
@@ -237,8 +255,7 @@ public class CombatController {
 
   public int resolveDamage(Unit attacker, Unit defender) {
     int cover = board.map.get(defender.x, defender.y).coverBonus;
-    int damage = Math.max(1, attacker.attackDamage - cover);
-    return damage;
+    return Math.max(1, attacker.attackDamage - cover);
   }
 
   private void append(String line) {

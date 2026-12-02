@@ -6,11 +6,14 @@
 **Open-source** Pathway-inspired 2D tactics / expedition game.  
 开源的 Pathway 风格 2D 小队战术 / 远征游戏，欢迎一起完善。
 
+[简体中文说明](README.zh-CN.md)
+
 | | |
 |--|--|
 | Engine | [libGDX](https://libgdx.com/) (Java 17) |
 | Targets | Steam / Desktop first, Android next, iOS later |
 | License | [MIT](LICENSE) |
+| Languages | **English / 简体中文** in-game (toggle on main menu) |
 | Status | Early P0 — playable combat skirmish |
 
 Inspired by [Pathway](https://store.steampowered.com/app/546430/Pathway/) (Robotality). This is an independent fan-inspired project, not affiliated with Robotality or Chucklefish.
@@ -36,6 +39,16 @@ cd pulp-expedition
 ```
 
 **Controls:** select blue unit → click tile to move / red enemy to shoot → `Space` end turn · `E` end unit · `Esc` menu
+
+**Language:** on the main menu, click **English** or **中文**. Choice is saved.
+
+![Chinese menu](docs/screenshots/menu-zh.png)
+
+### Add another language
+
+1. Copy `assets/i18n/messages.properties` → `messages_<locale>.properties`
+2. Add an entry in `GameLanguages`
+3. Add a menu button (see `MenuScreen`)
 
 ## Contributing / 参与贡献
 

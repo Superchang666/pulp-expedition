@@ -21,6 +21,8 @@ Needs JDK 17+.
 - Balance numbers, more enemy AI behaviors（数值与 AI）
 - Expedition map graph + event JSON（远征节点图与事件数据）
 - Docs, translations, bug reports（文档、翻译、缺陷反馈）
+- New UI language packs under `assets/i18n/`（新增语言包）
+- New UI language packs (`assets/i18n/`)
 
 See `docs/pathway-libgdx-plan.md` for the roadmap.
 
