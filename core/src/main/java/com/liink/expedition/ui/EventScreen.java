@@ -30,6 +30,7 @@ public class EventScreen extends ScreenAdapter {
   private final List<float[]> optionRects = new ArrayList<>();
   private String resultText = "";
   private boolean resolved;
+  private boolean combatNext;
 
   public EventScreen(PulpExpeditionGame game, StoryEvent event) {
     this.game = game;
@@ -66,22 +67,39 @@ public class EventScreen extends ScreenAdapter {
   }
 
   private void applyOption(EventOption option) {
-    run.state.fuel = Math.max(0, run.state.fuel + option.fuelDelta);
     if (option.goldDelta < 0 && run.state.gold + option.goldDelta < 0) {
       resultText = game.text.get("event.need_gold");
       resolved = true;
+      combatNext = false;
       return;
     }
+    if (option.medkitDelta < 0 && run.state.medkits + option.medkitDelta < 0) {
+      resultText = game.text.get("event.need_medkit");
+      resolved = true;
+      combatNext = false;
+      return;
+    }
+    run.state.fuel = Math.max(0, run.state.fuel + option.fuelDelta);
     run.state.gold += option.goldDelta;
+    run.state.medkits += option.medkitDelta;
+    run.healAll(option.healAmount);
+    if (run.current() != null) {
+      run.current().resolved = true;
+    }
     resultText = game.text.get(option.resultKey);
     resolved = true;
-    if (option.startCombat) {
-      // Jump to combat after acknowledging would be nicer; go immediately for pace.
-      game.setScreen(new CombatScreen(game, true));
+    combatNext = option.startCombat;
+    if (combatNext) {
+      int tier = run.current() == null ? 1 : run.current().combatTier;
+      run.nextCombatTier = Math.max(1, tier);
     }
   }
 
   private void continueAfterResult() {
+    if (combatNext) {
+      game.setScreen(new CombatScreen(game, true));
+      return;
+    }
     game.setScreen(new ExpeditionScreen(game));
   }
 
@@ -114,7 +132,7 @@ public class EventScreen extends ScreenAdapter {
     game.font.draw(game.batch, game.text.get(event.bodyKey), 140, 560);
     game.font.draw(
         game.batch,
-        game.text.format("expedition.hud", run.state.fuel, run.state.gold, run.state.partySize),
+        game.text.format("expedition.hud", run.state.fuel, run.state.gold, run.livingCount()),
         140,
         520);
 
@@ -125,7 +143,11 @@ public class EventScreen extends ScreenAdapter {
       }
     } else {
       game.font.draw(game.batch, resultText, 160, 280);
-      game.font.draw(game.batch, game.text.get("event.continue"), 160, 196);
+      game.font.draw(
+          game.batch,
+          game.text.get(combatNext ? "event.continue_combat" : "event.continue"),
+          160,
+          196);
     }
     game.batch.end();
   }

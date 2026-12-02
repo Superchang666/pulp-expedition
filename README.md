@@ -14,7 +14,7 @@
 | Targets | Steam / Desktop first, Android next, iOS later |
 | License | [MIT](LICENSE) |
 | Languages | **English / 简体中文** in-game (toggle on main menu) |
-| Status | Early — expedition map + events + combat (not a full Pathway clone yet) |
+| Status | Playable early build — camp, random route, fights, extract |
 
 Inspired by [Pathway](https://store.steampowered.com/app/546430/Pathway/) (Robotality). This is an independent fan-inspired project, not affiliated with Robotality or Chucklefish.
 
@@ -26,9 +26,11 @@ Early P0 prototype (placeholder shapes — real pixel art welcome):
 |------|--------|
 | ![Main menu](docs/screenshots/01-menu.png) | ![Combat skirmish](docs/screenshots/02-combat.png) |
 
-| Expedition map | Move range |
-|----------------|------------|
-| ![Desert expedition nodes](docs/screenshots/04-expedition.png) | ![Move range highlight](docs/screenshots/03-move-range.png) |
+| Expedition map | Camp |
+|----------------|------|
+| ![Desert expedition nodes](docs/screenshots/04-expedition.png) | ![Camp](docs/screenshots/05-camp.png) |
+
+![Move range highlight](docs/screenshots/03-move-range.png)
 
 More shots live in [`docs/screenshots/`](docs/screenshots/).
 
@@ -42,9 +44,9 @@ cd pulp-expedition
 ./gradlew :lwjgl3:run
 ```
 
-**Loop:** Start Expedition → click linked nodes (spend fuel) → events / combat → reach Extract.
+**Loop:** Enter Camp → Depart → spend fuel on a random desert route → events / fights → Extract to bank gold. Fail or quit and the pouch is lost. Buy medkits (12g) and recruit Otto (36g) between runs. Wounds carry for the whole run; red fights must be won (Esc retreats, click the node to retry).
 
-**Combat:** select blue unit → tile to move / enemy to shoot → `Space` end turn · `E` end unit · `Esc` leave
+**Combat:** select blue unit → tile to move / enemy to shoot → `Space` end turn · `E` end unit · `Esc` retreat
 
 **Language:** on the main menu, click **English** or **中文**. Choice is saved.
 

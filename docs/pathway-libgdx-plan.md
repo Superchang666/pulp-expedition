@@ -241,8 +241,8 @@ com.example.game
 
 1. libGDX 多模块工程：`core` + `lwjgl3` + `android`（Java 17，gdx 1.13.1）
 2. P0 战斗切片可玩：12×8 网格、掩体、2v2、移动/射击、简易敌方 AI、胜负
-3. **P1 远征骨架**：菜单 → 7 节点沙漠图 + 燃油 → 事件/战斗 → 撤离；3 个手写事件
-4. 游戏内 English / 简体中文；桌面编译与截图冒烟通过
+3. **可玩远征**：营地（存钱、医疗包、招募）→ 随机分支路线 + 燃油 → 8 个事件 / 分级战斗 → 撤离才存钱；伤势跨战斗保留
+4. 游戏内 English / 简体中文；`:core:playableLoopTest` 检查路线一定能走到撤离
 5. 诚实对照表：`docs/vs-pathway.md`（明确不是完整 Pathway 复刻）
 
 **本地运行：**
@@ -268,7 +268,7 @@ cd /agent/repos/pulp-expedition
 
 1. ~~用 libGDX 建 `core` + `desktop`~~（已完成，模块名 `lwjgl3`）
 2. ~~做 P0 战斗切片~~（已完成可玩版；美术/Tiled 仍可迭代）
-3. ~~接 P1 远征节点图 + 燃油 + 事件~~（手写 demo 图已可玩）
+3. ~~接远征节点图 + 燃油 + 事件 + 营地养成~~（随机小路线已可玩通关）
 4. 并行起草三份数据 schema：`characters.json`、`weapons.json`、`events.json`
 5. 原作级动态光影列为「明确非目标」，写进团队共识，防止偷范围
 6. Steam：注册 AppID、准备商店页；Android：本机装 SDK 后 `assembleDebug`

@@ -26,6 +26,7 @@ public class PulpExpeditionGame extends Game {
     batch = new SpriteBatch();
     shapes = new ShapeRenderer();
     text = new Text();
+    session.load();
     createUiFont();
     MenuScreen menu = new MenuScreen(this);
     setScreen(menu);

@@ -1,10 +1,13 @@
 package com.liink.expedition.meta;
 
-/** Persistent state for one expedition attempt (Pathway-like run). */
+/** State for one expedition attempt. Pouch gold banks only if you extract. */
 public class RunState {
-  public int fuel = 12;
+  public static final int START_FUEL = 12;
+
+  public int fuel = START_FUEL;
   public int gold = 0;
-  public int partySize = 2;
+  public int medkits = 0;
+  public long seed;
   public boolean runActive = true;
   public boolean runWon = false;
   public boolean runLost = false;

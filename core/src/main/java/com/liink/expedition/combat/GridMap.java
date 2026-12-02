@@ -61,4 +61,26 @@ public class GridMap {
     map.set(6, 5, TileType.FULL_COVER);
     return map;
   }
+
+  /** A second layout so later fights are not the same sandbox. */
+  public static GridMap bunkerArena() {
+    GridMap map = new GridMap(12, 8);
+    int[][] walls = {
+      {6, 1}, {6, 2}, {6, 3},
+      {6, 5}, {6, 6}
+    };
+    for (int[] w : walls) {
+      map.set(w[0], w[1], TileType.WALL);
+    }
+    int[][] full = {
+      {4, 2}, {4, 6}, {8, 3}, {9, 5}
+    };
+    for (int[] c : full) {
+      map.set(c[0], c[1], TileType.FULL_COVER);
+    }
+    map.set(3, 4, TileType.HALF_COVER);
+    map.set(7, 4, TileType.HALF_COVER);
+    map.set(10, 1, TileType.HALF_COVER);
+    return map;
+  }
 }

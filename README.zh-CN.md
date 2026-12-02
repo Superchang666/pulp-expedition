@@ -25,8 +25,8 @@ cd pulp-expedition
 
 主菜单可点 **中文 / English** 切换界面语言；选择会记住。
 
-**当前循环：** 开始远征 → 点击相连节点（耗燃油）→ 事件 / 战斗 → 抵达撤离点。  
-和 Pathway 的差距见 [`docs/vs-pathway.md`](docs/vs-pathway.md)（诚实对照表）。
+**当前可玩：** 进入营地 → 出发 → 随机路线耗油前进 → 事件 / 战斗 → 撤离才存钱。失败则行囊作废。营地可买医疗包、招募奥托。  
+和 Pathway 的差距见 [`docs/vs-pathway.md`](docs/vs-pathway.md)。
 
 ## 多语言说明
 
