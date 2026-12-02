@@ -1,0 +1,2 @@
+-keep class com.badlogic.** { *; }
+-keep class com.liink.expedition.** { *; }

@@ -1,0 +1,13 @@
+/.gradle/
+**/build/
+/.idea/
+*.iml
+*.ipr
+*.iws
+/.vscode/
+/local.properties
+/android/libs/
+*.log
+*.class
+.DS_Store
+/out/

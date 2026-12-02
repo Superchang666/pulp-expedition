@@ -1,0 +1,25 @@
+pluginManagement {
+  repositories {
+    gradlePluginPortal()
+    mavenCentral()
+    google()
+    maven { url 'https://oss.sonatype.org/content/repositories/snapshots/' }
+  }
+}
+
+plugins {
+  id 'org.gradle.toolchains.foojay-resolver-convention' version '0.9.0'
+}
+
+rootProject.name = 'pulp-expedition'
+
+include 'core', 'lwjgl3'
+
+def androidHome = System.getenv('ANDROID_SDK_ROOT') ?: System.getenv('ANDROID_HOME')
+def localProps = new File(settingsDir, 'local.properties')
+if (androidHome || localProps.exists()) {
+  include 'android'
+  println 'Android module enabled (SDK detected).'
+} else {
+  println 'Android module skipped (no ANDROID_HOME / local.properties). Sources are still in android/.'
+}
