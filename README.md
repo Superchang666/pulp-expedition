@@ -15,6 +15,18 @@
 
 Inspired by [Pathway](https://store.steampowered.com/app/546430/Pathway/) (Robotality). This is an independent fan-inspired project, not affiliated with Robotality or Chucklefish.
 
+## Screenshots / 截图
+
+Early P0 prototype (placeholder shapes — real pixel art welcome):
+
+| Menu | Combat |
+|------|--------|
+| ![Main menu](docs/screenshots/01-menu.png) | ![Combat skirmish](docs/screenshots/02-combat.png) |
+
+![Move range highlight](docs/screenshots/03-move-range.png)
+
+More shots live in [`docs/screenshots/`](docs/screenshots/).
+
 ## Play (desktop)
 
 ```bash
